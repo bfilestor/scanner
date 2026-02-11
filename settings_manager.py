@@ -1,9 +1,17 @@
 """Settings manager: load/save API configuration from setting.json."""
 
 import json
+import sys
 import os
 
-SETTINGS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "setting.json")
+if getattr(sys, 'frozen', False):
+    # Running as compiled exe
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    # Running as script
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+SETTINGS_FILE = os.path.join(BASE_DIR, "setting.json")
 
 DEFAULT_SETTINGS = {
     "api_url": "https://api.openai.com/v1",

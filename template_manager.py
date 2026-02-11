@@ -1,9 +1,17 @@
 """Template manager: load/save JSON template from template.json."""
 
 import json
+import sys
 import os
 
-TEMPLATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.json")
+if getattr(sys, 'frozen', False):
+    # Running as compiled exe
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    # Running as script
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+TEMPLATE_FILE = os.path.join(BASE_DIR, "template.json")
 
 DEFAULT_TEMPLATE = """{
     "item_name": "物品名称",

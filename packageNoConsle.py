@@ -242,7 +242,8 @@ class PyPackagerApp:
                 self.log("PyInstaller安装完成")
 
             # 准备打包命令
-            cmd = ["pyinstaller"]
+            # Use sys.executable -m PyInstaller to avoid PATH issues
+            cmd = [sys.executable, "-m", "PyInstaller"]
 
             if self.onefile.get():
                 cmd.append("--onefile")
@@ -265,7 +266,7 @@ class PyPackagerApp:
                     # Windows系统下指定32位Python路径
                     python_32bit = self.find_32bit_python()
                     if python_32bit:
-                        cmd.insert(0, python_32bit)
+                        cmd[0] = python_32bit
                         self.log(f"使用32位Python: {python_32bit}")
                     else:
                         messagebox.showwarning("警告", "未找到32位Python，将使用当前Python环境")
